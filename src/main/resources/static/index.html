@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Vehicle Rental System</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header>
+    <h1><span class="logo">VR</span> Vehicle Rental System</h1>
+    <nav>
+      <button class="tab active" data-tab="vehicles">Vehicles</button>
+      <button class="tab" data-tab="rentals">Rentals</button>
+      <button class="tab" data-tab="add">Add Vehicle</button>
+    </nav>
+  </header>
+
+  <main>
+    <div id="message" class="message hidden"></div>
+
+    <!-- VEHICLES TAB -->
+    <section id="vehicles" class="panel">
+      <div class="page-head">
+        <h2>Our fleet</h2>
+        <p>Choose a vehicle and book it by the day.</p>
+      </div>
+      <div class="filters">
+        <button class="filter active" data-type="ALL">All</button>
+        <button class="filter" data-type="Car">Cars</button>
+        <button class="filter" data-type="Jeep">Jeeps</button>
+        <button class="filter" data-type="Bike">Bikes</button>
+      </div>
+      <div id="vehicleList" class="grid"></div>
+    </section>
+
+    <!-- RENTALS TAB -->
+    <section id="rentals" class="panel hidden">
+      <div class="page-head">
+        <h2>Rentals</h2>
+        <p>All bookings and their current status.</p>
+      </div>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>#</th><th>Customer</th><th>Phone</th><th>Vehicle</th>
+              <th>Days</th><th>Total (₹)</th><th>Date</th><th>Status</th><th></th>
+            </tr>
+          </thead>
+          <tbody id="rentalBody"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- ADD VEHICLE TAB -->
+    <section id="add" class="panel hidden">
+      <div class="page-head">
+        <h2>Add vehicle</h2>
+        <p>Register a new vehicle in the fleet.</p>
+      </div>
+      <form id="addForm" class="card form">
+        <label>Type
+          <select id="aType">
+            <option value="Car">Car</option>
+            <option value="Jeep">Jeep</option>
+            <option value="Bike">Bike</option>
+          </select>
+        </label>
+        <label>Brand <input id="aBrand" required></label>
+        <label>Model <input id="aModel" required></label>
+        <label>Registration number <input id="aReg" required></label>
+        <label>Rate per day (₹) <input id="aRate" type="number" min="1" required></label>
+        <label id="seatsBox">Seats <input id="aSeats" type="number" min="1" value="5"></label>
+        <label id="fwdBox" class="hidden">4x4 drive
+          <select id="aFwd"><option value="true">Yes</option><option value="false">No</option></select>
+        </label>
+        <label id="ccBox" class="hidden">Engine (cc) <input id="aCc" type="number" min="50" value="150"></label>
+        <button type="submit" class="btn">Add Vehicle</button>
+      </form>
+    </section>
+  </main>
+
+  <!-- RENT DIALOG -->
+  <dialog id="rentDialog">
+    <form id="rentForm" class="form">
+      <h2 id="rentTitle">Rent</h2>
+      <label>Your name <input id="rName" required></label>
+      <label>Phone <input id="rPhone" required pattern="[0-9+ ]{8,15}" title="Enter a valid phone number"></label>
+      <label>Number of days <input id="rDays" type="number" min="1" value="1" required></label>
+      <p class="quote">Estimated total: <strong id="rTotal">₹0</strong></p>
+      <div class="actions">
+        <button type="button" id="rentCancel" class="btn secondary">Cancel</button>
+        <button type="submit" class="btn">Confirm Rental</button>
+      </div>
+    </form>
+  </dialog>
+
+  <script src="app.js"></script>
+</body>
+</html>

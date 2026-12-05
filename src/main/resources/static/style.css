@@ -1,0 +1,208 @@
+/* ============ Vehicle Rental System - professional theme ============ */
+:root {
+  --ink: #0b1220;
+  --ink-2: #1e293b;
+  --bg: #f5f6f8;
+  --surface: #ffffff;
+  --text: #111827;
+  --muted: #6b7280;
+  --line: #e5e7eb;
+  --accent: #1d4ed8;
+  --accent-dark: #1e40af;
+  --gold: #b8860b;
+  --car: #1d4ed8;
+  --jeep: #166534;
+  --bike: #b45309;
+  --radius: 10px;
+  --shadow: 0 1px 2px rgba(17, 24, 39, .05);
+  --shadow-hover: 0 10px 30px rgba(17, 24, 39, .10);
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+  font-family: "Inter", "Segoe UI", system-ui, Arial, sans-serif;
+  font-size: 15px;
+  line-height: 1.5;
+  color: var(--text);
+  background: var(--bg);
+  min-height: 100vh;
+  -webkit-font-smoothing: antialiased;
+}
+
+.hidden { display: none !important; }
+
+/* ---------- Header ---------- */
+header {
+  position: sticky; top: 0; z-index: 20;
+  display: flex; flex-wrap: wrap; align-items: stretch; justify-content: space-between;
+  padding: 0 40px;
+  background: var(--ink);
+  border-bottom: 1px solid #1f2937;
+  color: #fff;
+}
+header h1 {
+  display: flex; align-items: center; gap: 12px;
+  font-size: 1.05rem; font-weight: 700; letter-spacing: .01em;
+}
+header h1 .logo {
+  display: grid; place-items: center;
+  width: 34px; height: 34px; border-radius: 8px;
+  background: #fff; color: var(--ink);
+  font-size: .8rem; font-weight: 800; letter-spacing: .02em;
+}
+
+nav { display: flex; gap: 4px; }
+.tab {
+  position: relative; border: none; background: transparent; cursor: pointer;
+  padding: 22px 18px; font-family: inherit; font-size: .9rem; font-weight: 500;
+  color: #9ca3af; transition: color .15s ease;
+}
+.tab:hover { color: #fff; }
+.tab.active { color: #fff; }
+.tab.active::after {
+  content: ""; position: absolute; left: 18px; right: 18px; bottom: 0; height: 2px;
+  background: #fff;
+}
+
+/* ---------- Layout ---------- */
+main { max-width: 1180px; margin: 0 auto; padding: 36px 24px 72px; }
+.panel { animation: fade .25s ease both; }
+@keyframes fade { from { opacity: 0; } to { opacity: 1; } }
+
+.page-head { margin-bottom: 24px; }
+.page-head h2 { font-size: 1.6rem; font-weight: 700; letter-spacing: -.02em; }
+.page-head p { color: var(--muted); margin-top: 4px; }
+
+/* ---------- Filters (segmented control) ---------- */
+.filters {
+  display: inline-flex; gap: 0; margin-bottom: 28px; padding: 3px;
+  background: #e9ebef; border-radius: 9px;
+}
+.filter {
+  border: none; cursor: pointer; background: transparent; color: #4b5563;
+  padding: 8px 20px; border-radius: 7px;
+  font-family: inherit; font-size: .88rem; font-weight: 500;
+  transition: all .15s ease;
+}
+.filter:hover { color: var(--text); }
+.filter.active { background: #fff; color: var(--text); font-weight: 600; box-shadow: 0 1px 3px rgba(0, 0, 0, .12); }
+
+/* ---------- Cards ---------- */
+.grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(270px, 1fr)); gap: 20px; }
+
+.card {
+  background: var(--surface); border: 1px solid var(--line);
+  border-radius: var(--radius); padding: 22px; box-shadow: var(--shadow);
+}
+
+.vehicle {
+  position: relative; display: flex; flex-direction: column;
+  transition: box-shadow .2s ease, border-color .2s ease, transform .2s ease;
+}
+.vehicle:hover { box-shadow: var(--shadow-hover); border-color: #d1d5db; transform: translateY(-2px); }
+
+.badge {
+  align-self: flex-start;
+  display: inline-flex; align-items: center; gap: 7px;
+  font-size: .7rem; font-weight: 600; letter-spacing: .09em; text-transform: uppercase;
+  color: var(--muted); background: none; padding: 0;
+}
+.badge::before { content: ""; width: 8px; height: 8px; border-radius: 50%; background: currentColor; }
+.badge.Car  { color: var(--car); }
+.badge.Jeep { color: var(--jeep); }
+.badge.Bike { color: var(--bike); }
+
+.vehicle h3 { margin: 10px 0 4px; font-size: 1.15rem; font-weight: 700; letter-spacing: -.01em; }
+.vehicle p { font-size: .85rem; color: var(--muted); margin-bottom: 2px; }
+
+.price {
+  margin: 18px 0 10px; padding-top: 16px; border-top: 1px solid var(--line);
+  font-size: 1.4rem; font-weight: 700; letter-spacing: -.02em; font-variant-numeric: tabular-nums;
+}
+
+.status {
+  display: inline-flex; align-items: center; gap: 6px;
+  font-size: .8rem; font-weight: 600; margin-bottom: 18px; padding: 0; background: none;
+}
+.status.ok { color: #15803d; }
+.status.no { color: #b91c1c; }
+
+.vehicle .btn { margin-top: auto; width: 100%; }
+
+/* ---------- Buttons ---------- */
+.btn {
+  display: inline-block; text-align: center; border: 1px solid transparent; cursor: pointer;
+  padding: 10px 20px; border-radius: 8px;
+  font-family: inherit; font-size: .9rem; font-weight: 600; color: #fff;
+  background: var(--ink);
+  transition: background .15s ease, box-shadow .15s ease;
+}
+.btn:hover { background: var(--ink-2); box-shadow: 0 4px 12px rgba(11, 18, 32, .25); }
+.btn:disabled { background: #d1d5db; color: #6b7280; cursor: not-allowed; box-shadow: none; }
+.btn.secondary { background: #fff; color: var(--text); border-color: #d1d5db; }
+.btn.secondary:hover { background: #f9fafb; box-shadow: none; }
+
+/* ---------- Forms ---------- */
+.form { display: flex; flex-direction: column; gap: 16px; }
+.form h2 { font-size: 1.25rem; font-weight: 700; letter-spacing: -.01em; }
+.form label { display: flex; flex-direction: column; gap: 6px; font-size: .8rem; font-weight: 600; color: #374151; }
+.form input, .form select {
+  padding: 10px 12px; border: 1px solid #d1d5db; border-radius: 8px;
+  font-family: inherit; font-size: .95rem; background: #fff; color: var(--text);
+  transition: border-color .15s, box-shadow .15s;
+}
+.form input:focus, .form select:focus {
+  outline: none; border-color: var(--accent); box-shadow: 0 0 0 3px rgba(29, 78, 216, .15);
+}
+#addForm { max-width: 520px; padding: 32px; }
+.actions { display: flex; justify-content: flex-end; gap: 10px; margin-top: 4px; }
+.quote {
+  padding: 14px 16px; border-radius: 8px; font-size: .9rem;
+  background: #f3f4f6; border: 1px solid var(--line); color: #374151;
+}
+.quote strong { font-size: 1.15rem; color: var(--text); }
+
+/* ---------- Dialog ---------- */
+dialog {
+  border: none; border-radius: 14px; padding: 30px;
+  width: min(440px, 92vw); margin: auto;
+  box-shadow: 0 30px 80px rgba(0, 0, 0, .35);
+}
+dialog::backdrop { background: rgba(11, 18, 32, .6); backdrop-filter: blur(3px); }
+
+/* ---------- Table ---------- */
+.table-wrap {
+  overflow-x: auto; background: var(--surface);
+  border: 1px solid var(--line); border-radius: var(--radius); box-shadow: var(--shadow);
+}
+table { width: 100%; border-collapse: collapse; font-size: .9rem; }
+th, td { padding: 14px 18px; text-align: left; white-space: nowrap; border-bottom: 1px solid #f0f1f3; }
+th {
+  background: #fafafa; color: var(--muted); font-size: .72rem;
+  text-transform: uppercase; letter-spacing: .07em; font-weight: 600;
+  border-bottom: 1px solid var(--line);
+}
+tbody tr:hover { background: #fafbfc; }
+tbody tr:last-child td { border-bottom: none; }
+td .btn { padding: 6px 12px; font-size: .8rem; }
+
+/* ---------- Toast ---------- */
+.message {
+  position: fixed; top: 80px; right: 24px; z-index: 50; max-width: 340px;
+  padding: 13px 18px; border-radius: 8px; font-size: .9rem; font-weight: 500;
+  box-shadow: 0 12px 32px rgba(0, 0, 0, .2);
+  animation: slide .25s ease both;
+}
+.message.success { background: #14532d; color: #fff; }
+.message.error   { background: #7f1d1d; color: #fff; }
+@keyframes slide { from { opacity: 0; transform: translateY(-8px); } to { opacity: 1; transform: none; } }
+
+/* ---------- Mobile ---------- */
+@media (max-width: 720px) {
+  header { padding: 12px 16px; gap: 4px; }
+  .tab { padding: 10px 12px; }
+  .tab.active::after { left: 12px; right: 12px; }
+  main { padding: 24px 16px 56px; }
+  .message { left: 16px; right: 16px; max-width: none; }
+}
